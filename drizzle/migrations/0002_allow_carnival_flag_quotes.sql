@@ -1,0 +1,2 @@
+ALTER TABLE public.quote_requests DROP CONSTRAINT quote_requests_model_check;
+ALTER TABLE public.quote_requests ADD CONSTRAINT quote_requests_model_check CHECK (model IN ('Abadá Regata com Viés', 'Abadá Regata sem Viés', 'Abadá com Manga', 'Caneca de Alumínio com Tirante', 'Capa de Gradil', 'Faixa de Cabeça', 'Bandeira de Carnaval com Franja'));

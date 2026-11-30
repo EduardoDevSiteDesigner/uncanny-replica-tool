@@ -15,6 +15,13 @@
       "when": 1796064919698,
       "tag": "0001_allow_additional_quote_products",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796065627001,
+      "tag": "0002_allow_carnival_flag_quotes",
+      "breakpoints": true
     }
   ]
 }

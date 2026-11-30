@@ -8,8 +8,18 @@ import barrier from "@/assets/capa-de-gradil.png.asset.json";
 import barrierDetails from "@/assets/capa-de-gradil-detalhes.png.asset.json";
 import headband from "@/assets/faixa-de-cabeca.png.asset.json";
 import headbandDetails from "@/assets/faixa-de-cabeca-detalhes.png.asset.json";
+import flag from "@/assets/bandeira-com-franja.png.asset.json";
+import flagDetails from "@/assets/bandeira-com-franja-detalhes.png.asset.json";
 
 const products = [
+  {
+    id: "bandeira",
+    name: "Bandeira de Carnaval com Franja",
+    image: flag.url,
+    detail: flagDetails.url,
+    description: "Em tactel, com franja dupla face",
+    features: ["Franja dupla face", "Arte personalizada", "Borda para mastro"],
+  },
   {
     id: "caneca",
     name: "Caneca de Alumínio com Tirante",

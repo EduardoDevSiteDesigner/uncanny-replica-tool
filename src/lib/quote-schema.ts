@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const MODELS = ["Abadá Regata com Viés", "Abadá Regata sem Viés", "Abadá com Manga"] as const;
-export const EXTRA_PRODUCTS = ["Caneca de Alumínio com Tirante", "Capa de Gradil", "Faixa de Cabeça"] as const;
+export const EXTRA_PRODUCTS = ["Caneca de Alumínio com Tirante", "Capa de Gradil", "Faixa de Cabeça", "Bandeira de Carnaval com Franja"] as const;
 
 export const quoteSchema = z.object({
   name: z.string().trim().min(1, "Informe seu nome").max(100),
