@@ -17,9 +17,9 @@ const Index = () => {
       <Header />
       <Hero />
       <Benefits />
+      <Promotions />
       <Products />
       <QuoteForm />
-      <Promotions />
       <HowItWorks />
       <WhatsAppCTA />
       <SocialProof />
