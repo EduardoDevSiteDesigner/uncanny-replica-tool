@@ -2,6 +2,9 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import detRegata from "@/assets/abada-regata-vies-detalhes.png.asset.json";
+import detSemVies from "@/assets/abada-regata-sem-vies-detalhes.png.asset.json";
+import detManga from "@/assets/abada-manga-azul-detalhes.png.asset.json";
 import { Check, ChevronRight } from "lucide-react";
 import abadaRegata from "@/assets/abada-regata-com-vies-v2.png.asset.json";
 import abadaSemVies from "@/assets/abada-regata-sem-vies-v2.png.asset.json";
@@ -12,6 +15,7 @@ const products = [
     id: 1,
     name: "Abadá Regata com Viés",
     image: abadaRegata.url,
+    detail: detRegata.url,
     description: "Modelo clássico com acabamento premium",
     features: ["Gola redonda", "Viés na gola e cavas", "100% personalizável"],
     popular: true,
@@ -20,6 +24,7 @@ const products = [
     id: 2,
     name: "Abadá Regata sem Viés",
     image: abadaSemVies.url,
+    detail: detSemVies.url,
     description: "Visual limpo e moderno",
     features: ["Bordas limpas", "Corte diferenciado", "Sublimação total"],
     popular: false,
@@ -28,6 +33,7 @@ const products = [
     id: 3,
     name: "Abadá com Manga",
     image: abadaManga.url,
+    detail: detManga.url,
     description: "Mais proteção e estilo",
     features: ["Manga curta", "Conforto extra", "Estilo único"],
     popular: false,
@@ -137,8 +143,8 @@ const Products = () => {
                     className="mt-6 pt-6 border-t border-white/20"
                   >
                     <img
-                      src={product.image}
-                      alt={`${product.name} frente e costas`}
+                      src={product.detail}
+                      alt={`Detalhes do ${product.name}`}
                       className="w-full rounded-2xl bg-white mb-6"
                     />
                     <div className="flex flex-wrap gap-3">
