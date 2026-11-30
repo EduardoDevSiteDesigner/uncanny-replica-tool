@@ -1,2 +1,4 @@
 - [x] Adicionar bandeira com franja ao catálogo e orçamento.
 - [x] Verificar imagens e envio do novo produto.
+- [x] Adicionar estandarte com fotos, detalhes e seleção no orçamento.
+- [x] Verificar detalhes, quantidade e envio do estandarte.

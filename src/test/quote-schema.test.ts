@@ -4,11 +4,18 @@ import { quoteMessage, quoteSchema } from "@/lib/quote-schema";
 const request = { name: "Teste", phone: "11999999999" };
 
 describe("quote product selection", () => {
-  it.each(["Caneca de Alumínio com Tirante", "Capa de Gradil", "Faixa de Cabeça", "Bandeira de Carnaval com Franja"])("accepts %s for a quote", (model) => {
+  it.each(["Caneca de Alumínio com Tirante", "Capa de Gradil", "Faixa de Cabeça", "Bandeira de Carnaval com Franja", "Estandarte"])("accepts %s for a quote", (model) => {
     expect(quoteSchema.parse({ ...request, items: [{ model, quantity: "100" }] }).items[0].model).toBe(model);
   });
   it("rejects products outside the catalog", () => {
     expect(quoteSchema.safeParse({ ...request, items: [{ model: "Produto inexistente", quantity: "100" }] }).success).toBe(false);
+  });
+  it("keeps the estandarte quantity independent from other selected products", () => {
+    const items = [{ model: "Estandarte", quantity: "3" }, { model: "Abadá com Manga", quantity: "100" }];
+    expect(quoteSchema.parse({ ...request, items }).items).toEqual([
+      { model: "Estandarte", quantity: 3 },
+      { model: "Abadá com Manga", quantity: 100 },
+    ]);
   });
   it("accepts several products, each with its own quantity", () => {
     const items = [{ model: "Abadá com Manga", quantity: "200" }, { model: "Capa de Gradil", quantity: "5" }];

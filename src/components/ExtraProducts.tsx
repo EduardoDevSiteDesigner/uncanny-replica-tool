@@ -10,8 +10,18 @@ import headband from "@/assets/faixa-de-cabeca.png.asset.json";
 import headbandDetails from "@/assets/faixa-de-cabeca-detalhes.png.asset.json";
 import flag from "@/assets/bandeira-com-franja.png.asset.json";
 import flagDetails from "@/assets/bandeira-com-franja-detalhes.png.asset.json";
+import standard from "@/assets/estandarte.png.asset.json";
+import standardDetails from "@/assets/estandarte-detalhes.png.asset.json";
 
 const products = [
+  {
+    id: "estandarte",
+    name: "Estandarte",
+    image: standard.url,
+    detail: standardDetails.url,
+    description: "Em tactel, com haste de metal inclusa",
+    features: ["Haste fina e simples", "Arte personalizada", "Ponta com franja"],
+  },
   {
     id: "bandeira",
     name: "Bandeira de Carnaval com Franja",

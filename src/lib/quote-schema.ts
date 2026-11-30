@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const MODELS = ["Abadá Regata com Viés", "Abadá Regata sem Viés", "Abadá com Manga"] as const;
-export const EXTRA_PRODUCTS = ["Caneca de Alumínio com Tirante", "Capa de Gradil", "Faixa de Cabeça", "Bandeira de Carnaval com Franja"] as const;
+export const EXTRA_PRODUCTS = ["Caneca de Alumínio com Tirante", "Capa de Gradil", "Faixa de Cabeça", "Bandeira de Carnaval com Franja", "Estandarte"] as const;
 
 const quoteItemSchema = z.object({
   model: z.enum([...MODELS, ...EXTRA_PRODUCTS], { errorMap: () => ({ message: "Escolha um produto" }) }),
