@@ -2,3 +2,5 @@
 - [x] Verificar imagens e envio do novo produto.
 - [x] Adicionar estandarte com fotos, detalhes e seleção no orçamento.
 - [x] Verificar detalhes, quantidade e envio do estandarte.
+- [x] Recriar promoções para antecipação em dezembro com seis ofertas.
+- [x] Verificar limites das ofertas, links e apresentação no celular e computador.

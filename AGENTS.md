@@ -4,3 +4,4 @@
 - Keep quote product options and validation in `src/lib/quote-schema.ts`, aligned with the database model constraint so every selectable product can be saved.
 - A quote with several products is saved as one `quote_requests` row per product in a single insert (same name, phone and created_at) — keeps the table unchanged and each row within the model constraint.
 - Load the hero display font from a bundled Fontsource package, scoped to the hero title, so its typography does not depend on an external font request or affect other headings.
+- Keep campaign offer thresholds and prices in a frontend-only promotion rules module with boundary tests so promotion displays share a single source without changing quote storage or pricing.
