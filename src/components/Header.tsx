@@ -104,13 +104,18 @@ const Header = () => {
             </div>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Quote Button */}
+          <div className="lg:hidden flex items-center gap-1">
+            <Button variant="cta" size="sm" className="font-bold" asChild>
+              <a href="#orcamento" onClick={() => setIsMenuOpen(false)}>Pedir Orçamento</a>
+            </Button>
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="lg:hidden text-primary-foreground p-2"
           >
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
