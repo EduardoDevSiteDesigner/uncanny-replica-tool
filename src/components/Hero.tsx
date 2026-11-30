@@ -104,7 +104,7 @@ const Hero = () => {
               <motion.img
                 src={carnivalBadge}
                 alt="Arte Arena Carnaval 2026"
-                className="w-96 lg:w-[550px] drop-shadow-2xl"
+                className="w-[22rem] lg:w-[500px] drop-shadow-2xl"
                 animate={{ y: [0, -20, 0], rotate: [0, 2, -2, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               />
