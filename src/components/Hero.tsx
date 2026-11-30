@@ -20,7 +20,7 @@ const Hero = () => {
       <div className="absolute bottom-40 right-20 w-32 h-32 rounded-full bg-carnival-pink/20 blur-xl animate-float-slow" />
 
       {/* Content */}
-      <div className="relative container mx-auto px-4 pt-4 pb-24 lg:pt-6 lg:pb-32">
+      <div className="relative container mx-auto px-4 pt-0 pb-24 lg:pt-1 lg:pb-32">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left - Text */}
           <motion.div
@@ -34,7 +34,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 bg-accent/20 backdrop-blur-sm border border-accent/30 rounded-full px-4 py-2 mb-6"
+              className="inline-flex items-center gap-2 bg-accent/20 backdrop-blur-sm border border-accent/30 rounded-full px-4 py-2 mb-4"
             >
               <Sparkles className="w-4 h-4 text-accent" />
               <span className="text-primary-foreground text-sm font-medium">
@@ -46,13 +46,11 @@ const Hero = () => {
               initial={{ opacity: 0, y: 50, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ delay: 0.3, duration: 1, type: "spring" }}
-              className="text-6xl md:text-7xl lg:text-8xl font-black text-primary-foreground mb-8 leading-tight"
+              className="text-[clamp(2.25rem,9vw,3.75rem)] lg:text-6xl xl:text-7xl font-black text-primary-foreground mb-8 leading-tight"
             >
-              PERSONALIZE
-              <br />
-              SEU <span className="text-accent text-shadow-glow">CARNAVAL</span>
-              <br />
-              NA ARTE ARENA
+              <span className="block whitespace-nowrap">PERSONALIZE</span>
+              <span className="block whitespace-nowrap">SEU <span className="text-accent text-shadow-glow">CARNAVAL</span></span>
+              <span className="block whitespace-nowrap">NA ARTE ARENA</span>
             </motion.h1>
 
             <motion.p
