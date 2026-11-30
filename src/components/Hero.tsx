@@ -20,8 +20,8 @@ const Hero = () => {
       <div className="absolute bottom-40 right-20 w-32 h-32 rounded-full bg-carnival-pink/20 blur-xl animate-float-slow" />
 
       {/* Content */}
-      <div className="relative container mx-auto px-4 py-12 lg:py-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
+      <div className="relative container mx-auto px-4 pt-4 pb-24 lg:pt-6 lg:pb-32">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left - Text */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
