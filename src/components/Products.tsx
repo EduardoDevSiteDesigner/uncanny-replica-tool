@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Check, ChevronRight } from "lucide-react";
 import abadaRegata from "@/assets/abada-regata-com-vies-v2.png.asset.json";
-import abadaSemVies from "@/assets/abada-sem-vies.png";
+import abadaSemVies from "@/assets/abada-regata-sem-vies-v2.png.asset.json";
 import abadaManga from "@/assets/abada-manga-curta-v2.png.asset.json";
 
 const products = [
@@ -19,7 +19,7 @@ const products = [
   {
     id: 2,
     name: "Abadá Regata sem Viés",
-    image: abadaSemVies,
+    image: abadaSemVies.url,
     description: "Visual limpo e moderno",
     features: ["Bordas limpas", "Corte diferenciado", "Sublimação total"],
     popular: false,
