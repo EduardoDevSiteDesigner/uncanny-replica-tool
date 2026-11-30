@@ -53,10 +53,10 @@ const Hero = () => {
               transition={{ delay: 0.3, duration: 1, type: "spring" }}
               className="text-6xl md:text-7xl lg:text-8xl font-black text-primary-foreground mb-8 leading-tight"
             >
-              Os Melhores{" "}
-              <span className="text-accent text-shadow-glow">Abadás</span>
+              PERSONALIZE SEU{" "}
+              <span className="text-accent text-shadow-glow">CARNAVAL</span>
               <br />
-              do Brasil!
+              NA ARTE ARENA
             </motion.h1>
 
             <motion.p
