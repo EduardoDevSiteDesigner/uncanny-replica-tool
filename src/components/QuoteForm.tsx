@@ -4,39 +4,54 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
-import { CheckCircle2, ChevronDown, Send } from "lucide-react";
-import { EXTRA_PRODUCTS, MODELS, quoteSchema } from "@/lib/quote-schema";
+import { CheckCircle2, ChevronDown, Send, X } from "lucide-react";
+import { EXTRA_PRODUCTS, MODELS, quoteMessage, quoteSchema } from "@/lib/quote-schema";
+
+const productButton = (selected: boolean) =>
+  `h-auto whitespace-normal rounded-2xl border-2 px-4 py-4 font-semibold transition-all hover:bg-accent/10 hover:text-foreground ${
+    selected ? "border-accent bg-accent/10 text-foreground" : "border-border text-muted-foreground hover:border-accent/50"
+  }`;
 
 const QuoteForm = () => {
-  const [form, setForm] = useState({ name: "", phone: "", model: "", quantity: "" });
+  const [form, setForm] = useState({ name: "", phone: "" });
+  // Produtos selecionados, na ordem em que foram escolhidos, com a quantidade de cada um
+  const [items, setItems] = useState<{ model: string; quantity: string }[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [showMore, setShowMore] = useState(false);
 
+  const isSelected = (model: string) => items.some((i) => i.model === model);
+  const toggle = (model: string) =>
+    setItems((prev) => (prev.some((i) => i.model === model) ? prev.filter((i) => i.model !== model) : [...prev, { model, quantity: "" }]));
+  const setQuantity = (model: string, quantity: string) =>
+    setItems((prev) => prev.map((i) => (i.model === model ? { ...i, quantity } : i)));
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = quoteSchema.safeParse(form);
+    const parsed = quoteSchema.safeParse({ ...form, items });
     if (!parsed.success) {
       const errs: Record<string, string> = {};
-      parsed.error.issues.forEach((i) => (errs[i.path[0] as string] = i.message));
+      parsed.error.issues.forEach((i) => {
+        const key = i.path[0] === "items" && typeof i.path[1] === "number" ? `quantity:${items[i.path[1]].model}` : (i.path[0] as string);
+        errs[key] ??= i.message;
+      });
       setErrors(errs);
       return;
     }
     setErrors({});
     setLoading(true);
     const d = parsed.data;
-    const { error } = await supabase.from("quote_requests").insert({
-      name: d.name, phone: d.phone, model: d.model, quantity: d.quantity,
-    });
+    const { error } = await supabase
+      .from("quote_requests")
+      .insert(d.items.map((i) => ({ name: d.name, phone: d.phone, model: i.model, quantity: i.quantity })));
     setLoading(false);
     if (error) {
       setErrors({ form: "Não foi possível enviar. Tente novamente." });
       return;
     }
     setDone(true);
-    const msg = `Olá! Sou ${d.name} e quero um orçamento de ${d.quantity} unidades do ${d.model}.`;
-    window.open(`https://wa.me/5511958339942?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    window.open(`https://wa.me/5511958339942?text=${encodeURIComponent(quoteMessage(d.name, d.items))}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -53,7 +68,7 @@ const QuoteForm = () => {
             Peça seu orçamento
           </h2>
           <p className="text-center text-muted-foreground text-lg mb-8">
-            Escolha o modelo e a quantidade. Respondemos rapidinho!
+            Escolha os produtos e a quantidade de cada um. Respondemos rapidinho!
           </p>
 
           {done ? (
@@ -65,21 +80,12 @@ const QuoteForm = () => {
           ) : (
             <form onSubmit={submit} className="space-y-6" noValidate>
               <div>
-                <Label className="text-base font-semibold mb-3 block">Qual modelo você precisa?</Label>
+                <Label className="text-base font-semibold mb-1 block">Quais produtos você precisa?</Label>
+                <p className="text-sm text-muted-foreground mb-3">Você pode escolher mais de um.</p>
                 <div className="grid sm:grid-cols-3 gap-3">
                   {MODELS.map((m) => (
-                    <Button
-                      variant="outline"
-                      type="button"
-                      key={m}
-                      onClick={() => setForm({ ...form, model: m })}
-                      aria-pressed={form.model === m}
-                      className={`h-auto whitespace-normal rounded-2xl border-2 px-4 py-4 font-semibold transition-all hover:bg-accent/10 hover:text-foreground ${
-                        form.model === m
-                          ? "border-accent bg-accent/10 text-foreground"
-                          : "border-border text-muted-foreground hover:border-accent/50"
-                      }`}
-                    >
+                    <Button variant="outline" type="button" key={m} onClick={() => toggle(m)}
+                      aria-pressed={isSelected(m)} className={productButton(isSelected(m))}>
                       {m}
                     </Button>
                   ))}
@@ -97,36 +103,44 @@ const QuoteForm = () => {
                   <ChevronDown className={`h-4 w-4 transition-transform ${showMore ? "rotate-180" : ""}`} />
                 </Button>
                 {showMore && (
-                  <fieldset id="mais-produtos-orcamento" className="mt-3 space-y-1 border-t border-border pt-3">
-                    <legend className="sr-only">Mais produtos</legend>
-                    {EXTRA_PRODUCTS.map((product) => (
-                      <label key={product} className="flex cursor-pointer items-center gap-3 py-3 text-sm font-medium text-foreground">
-                        <input
-                          type="radio"
-                          name="extra-product"
-                          value={product}
-                          checked={form.model === product}
-                          onChange={() => setForm({ ...form, model: product })}
-                          className="h-4 w-4 shrink-0 accent-accent"
-                        />
-                        {product}
-                      </label>
+                  <div id="mais-produtos-orcamento" className="mt-3 grid sm:grid-cols-2 gap-3">
+                    {EXTRA_PRODUCTS.map((m) => (
+                      <Button variant="outline" type="button" key={m} onClick={() => toggle(m)}
+                        aria-pressed={isSelected(m)} className={productButton(isSelected(m))}>
+                        {m}
+                      </Button>
                     ))}
-                  </fieldset>
+                  </div>
                 )}
-                {!showMore && EXTRA_PRODUCTS.some((product) => product === form.model) && (
-                  <p className="mt-2 text-sm font-medium text-foreground">Selecionado: {form.model}</p>
-                )}
-                {errors.model && <p className="text-destructive text-sm mt-2">{errors.model}</p>}
+                {errors.items && <p className="text-destructive text-sm mt-2">{errors.items}</p>}
               </div>
 
-              <div>
-                <Label htmlFor="quantity" className="text-base font-semibold">Quantidade</Label>
-                <Input id="quantity" type="number" min={1} inputMode="numeric" placeholder="Ex: 100"
-                  className="mt-2 h-14 text-lg" value={form.quantity}
-                  onChange={(e) => setForm({ ...form, quantity: e.target.value })} />
-                {errors.quantity && <p className="text-destructive text-sm mt-2">{errors.quantity}</p>}
-              </div>
+              {items.length > 0 && (
+                <div>
+                  <p className="text-base font-semibold mb-3">Quantidade de cada produto</p>
+                  <ul className="space-y-3">
+                    {items.map((item) => (
+                      <li key={item.model} className="rounded-2xl border-2 border-border p-3">
+                        <div className="flex items-center gap-3">
+                          <Label htmlFor={`qty-${item.model}`} className="flex-1 text-sm font-semibold leading-snug">
+                            {item.model}
+                          </Label>
+                          <Input id={`qty-${item.model}`} type="number" min={1} inputMode="numeric" placeholder="Qtd."
+                            className="h-12 w-24 shrink-0 text-center text-lg" value={item.quantity}
+                            onChange={(e) => setQuantity(item.model, e.target.value)} />
+                          <Button type="button" variant="ghost" size="icon" onClick={() => toggle(item.model)}
+                            aria-label={`Remover ${item.model}`} className="shrink-0 text-muted-foreground">
+                            <X className="h-4 w-4" />
+                          </Button>
+                        </div>
+                        {errors[`quantity:${item.model}`] && (
+                          <p className="text-destructive text-sm mt-2">{errors[`quantity:${item.model}`]}</p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>

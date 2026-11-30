@@ -2,3 +2,4 @@
 - Quote form submissions are stored in Lovable Cloud table `quote_requests` (anon insert-only, no public read) and then open WhatsApp with the details — so leads persist even if the visitor closes WhatsApp.
 - Keep additional carnival products in a separate catalog component below the abadá specifications so apparel material and size information is not attributed to other products.
 - Keep quote product options and validation in `src/lib/quote-schema.ts`, aligned with the database model constraint so every selectable product can be saved.
+- A quote with several products is saved as one `quote_requests` row per product in a single insert (same name, phone and created_at) — keeps the table unchanged and each row within the model constraint.
