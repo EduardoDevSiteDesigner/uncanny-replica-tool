@@ -1,15 +1,10 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Star, Users, Clock, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import heroImage from "@/assets/hero-carnival.jpg";
 import carnivalBadge from "@/assets/carnaval-2026-badge.png";
 
 const Hero = () => {
-  const stats = [
-    { icon: Users, value: "+50.000", label: "Clientes satisfeitos" },
-    { icon: Star, value: "5.0", label: "Avaliação média" },
-  ];
-
   return (
     <section className="relative min-h-screen pt-20 overflow-hidden">
       {/* Background Image */}
@@ -43,7 +38,7 @@ const Hero = () => {
             >
               <Sparkles className="w-4 h-4 text-accent" />
               <span className="text-primary-foreground text-sm font-medium">
-                Promoção Carnaval 2026 - Tempo Limitado!
+                Promoção Carnaval 2027 - Tempo Limitado!
               </span>
             </motion.div>
 
@@ -53,8 +48,9 @@ const Hero = () => {
               transition={{ delay: 0.3, duration: 1, type: "spring" }}
               className="text-6xl md:text-7xl lg:text-8xl font-black text-primary-foreground mb-8 leading-tight"
             >
-              PERSONALIZE SEU{" "}
-              <span className="text-accent text-shadow-glow">CARNAVAL</span>
+              PERSONALIZE
+              <br />
+              SEU <span className="text-accent text-shadow-glow">CARNAVAL</span>
               <br />
               NA ARTE ARENA
             </motion.h1>
@@ -74,7 +70,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.8 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12"
+              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
             >
               <Button
                 variant="cta"
@@ -97,31 +93,6 @@ const Hero = () => {
               </Button>
             </motion.div>
 
-            {/* Stats */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.8 }}
-              className="grid grid-cols-2 gap-6 max-w-md mx-auto lg:mx-0"
-            >
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.7 + index * 0.1, duration: 0.5 }}
-                  className="glass rounded-2xl p-8 text-center hover:scale-105 transition-transform min-w-[160px] flex flex-col items-center justify-center"
-                >
-                  <stat.icon className="w-10 h-10 text-accent mx-auto mb-3" />
-                  <p className="text-4xl md:text-5xl font-black text-primary-foreground">
-                    {stat.value}
-                  </p>
-                  <p className="text-primary-foreground/80 text-base mt-1">
-                    {stat.label}
-                  </p>
-                </motion.div>
-              ))}
-            </motion.div>
           </motion.div>
 
           {/* Right - Badge Image */}
