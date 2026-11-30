@@ -9,6 +9,7 @@ import { Check, ChevronRight } from "lucide-react";
 import abadaRegata from "@/assets/abada-regata-com-vies-v2.png.asset.json";
 import abadaSemVies from "@/assets/abada-regata-sem-vies-v2.png.asset.json";
 import abadaManga from "@/assets/abada-manga-curta-v2.png.asset.json";
+import ExtraProducts from "@/components/ExtraProducts";
 
 const products = [
   {
@@ -225,6 +226,8 @@ const Products = () => {
               </div>
             </div>
           </motion.div>
+
+          <ExtraProducts />
 
           {/* CTA */}
           <div className="flex justify-center">
