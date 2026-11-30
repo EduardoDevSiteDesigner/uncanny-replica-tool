@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
 import heroImage from "@/assets/hero-carnival.jpg";
-import carnivalBadge from "@/assets/carnaval-2026-badge.png";
+import carnivalBadge from "@/assets/carnaval-ofertas.png.asset.json";
 
 const Hero = () => {
   return (
@@ -102,8 +102,8 @@ const Hero = () => {
           >
             <div className="relative">
               <motion.img
-                src={carnivalBadge}
-                alt="Arte Arena Carnaval 2026"
+                src={carnivalBadge.url}
+                alt="Ofertas de Carnaval — Arte Arena em promoção"
                 className="w-[22rem] lg:w-[500px] drop-shadow-2xl"
                 animate={{ y: [0, -20, 0], rotate: [0, 2, -2, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
