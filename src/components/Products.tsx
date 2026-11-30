@@ -3,15 +3,15 @@ import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Check, ChevronRight } from "lucide-react";
-import abadaRegata from "@/assets/abada-regata.png";
+import abadaRegata from "@/assets/abada-regata-com-vies-v2.png.asset.json";
 import abadaSemVies from "@/assets/abada-sem-vies.png";
-import abadaManga from "@/assets/abada-manga.png";
+import abadaManga from "@/assets/abada-manga-curta-v2.png.asset.json";
 
 const products = [
   {
     id: 1,
     name: "Abadá Regata com Viés",
-    image: abadaRegata,
+    image: abadaRegata.url,
     description: "Modelo clássico com acabamento premium",
     features: ["Gola redonda", "Viés na gola e cavas", "100% personalizável"],
     popular: true,
@@ -27,7 +27,7 @@ const products = [
   {
     id: 3,
     name: "Abadá com Manga",
-    image: abadaManga,
+    image: abadaManga.url,
     description: "Mais proteção e estilo",
     features: ["Manga curta", "Conforto extra", "Estilo único"],
     popular: false,
@@ -113,7 +113,7 @@ const Products = () => {
                   <img
                     src={product.image}
                     alt={product.name}
-                    className="w-32 h-32 md:w-40 md:h-40 object-contain rounded-2xl bg-white/10 p-3"
+                    className="w-36 h-28 md:w-56 md:h-40 object-contain rounded-2xl bg-white p-1"
                   />
                   <div className="flex-1">
                     <h3 className="text-xl md:text-2xl font-bold text-primary-foreground">
@@ -136,6 +136,11 @@ const Products = () => {
                     animate={{ opacity: 1, height: "auto" }}
                     className="mt-6 pt-6 border-t border-white/20"
                   >
+                    <img
+                      src={product.image}
+                      alt={`${product.name} frente e costas`}
+                      className="w-full rounded-2xl bg-white mb-6"
+                    />
                     <div className="flex flex-wrap gap-3">
                       {product.features.map((feature, idx) => (
                         <span

@@ -7,6 +7,7 @@ import HowItWorks from "@/components/HowItWorks";
 import WhatsAppCTA from "@/components/WhatsAppCTA";
 import SocialProof from "@/components/SocialProof";
 import FAQ from "@/components/FAQ";
+import QuoteForm from "@/components/QuoteForm";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 
@@ -17,6 +18,7 @@ const Index = () => {
       <Hero />
       <Benefits />
       <Products />
+      <QuoteForm />
       <Promotions />
       <HowItWorks />
       <WhatsAppCTA />
