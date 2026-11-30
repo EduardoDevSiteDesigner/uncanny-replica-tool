@@ -100,11 +100,11 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="flex justify-center order-1 lg:order-2"
           >
-            <div className="relative">
+            <div className="relative max-w-full">
               <motion.img
                 src={carnivalBadge.url}
                 alt="Ofertas de Carnaval — Arte Arena em promoção"
-                className="w-[22rem] lg:w-[500px] drop-shadow-2xl"
+                className="w-[22rem] md:w-[440px] lg:w-[600px] max-w-full drop-shadow-2xl"
                 animate={{ y: [0, -20, 0], rotate: [0, 2, -2, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               />
