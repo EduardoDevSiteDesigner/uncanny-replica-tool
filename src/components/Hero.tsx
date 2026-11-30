@@ -47,10 +47,10 @@ const Hero = () => {
               initial={{ opacity: 0, y: 50, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ delay: 0.3, duration: 1, type: "spring" }}
-              className="font-carnival text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-normal tracking-normal text-primary-foreground mb-8 leading-[1.05]"
+              className="font-carnival text-[2.5rem] sm:text-6xl lg:text-[4.125rem] xl:text-[5rem] font-normal tracking-normal text-primary-foreground mb-8 leading-[1.05]"
             >
               <span className="block whitespace-nowrap">PERSONALIZE</span>
-              <span className="block whitespace-nowrap">SEU <span className="text-accent text-shadow-glow">CARNAVAL</span></span>
+              <span className="block whitespace-nowrap">SEU <span className="text-accent">CARNAVAL</span></span>
               <span className="block whitespace-nowrap">NA ARTE ARENA</span>
             </motion.h1>
 
@@ -58,7 +58,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
-              className="text-primary-foreground/90 text-xl md:text-2xl mb-8 max-w-lg mx-auto lg:mx-0"
+              className="text-primary-foreground/90 text-lg md:text-xl mb-8 max-w-lg mx-auto lg:mx-0"
             >
               Qualidade premium, entrega rápida e preços imbatíveis.
               Faça seu bloco brilhar neste Carnaval!
@@ -74,7 +74,7 @@ const Hero = () => {
               <Button
                 variant="cta"
                 size="lg"
-                className="text-lg font-bold px-8 py-6 animate-pulse-glow group"
+                className="text-lg font-bold px-8 py-6 shadow-none hover:shadow-none group"
                 asChild
               >
                 <a href="https://wa.me/5511958339942?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20abadás%20de%20Carnaval%202026." target="_blank" rel="noopener noreferrer">
