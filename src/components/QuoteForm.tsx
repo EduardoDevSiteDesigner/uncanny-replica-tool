@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
-import { CheckCircle2, ChevronDown, Send, X } from "lucide-react";
+import { CheckCircle2, Send, X } from "lucide-react";
 import { EXTRA_PRODUCTS, MODELS, quoteMessage, quoteSchema } from "@/lib/quote-schema";
 
 const productButton = (selected: boolean) =>
@@ -19,7 +19,6 @@ const QuoteForm = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
-  const [showMore, setShowMore] = useState(false);
 
   const isSelected = (model: string) => items.some((i) => i.model === model);
   const toggle = (model: string) =>
@@ -82,36 +81,14 @@ const QuoteForm = () => {
               <div>
                 <Label className="text-base font-semibold mb-1 block">Quais produtos você precisa?</Label>
                 <p className="text-sm text-muted-foreground mb-3">Você pode escolher mais de um.</p>
-                <div className="grid sm:grid-cols-3 gap-3">
-                  {MODELS.map((m) => (
+                <div className="grid sm:grid-cols-2 gap-3">
+                  {[...MODELS, ...EXTRA_PRODUCTS].map((m) => (
                     <Button variant="outline" type="button" key={m} onClick={() => toggle(m)}
                       aria-pressed={isSelected(m)} className={productButton(isSelected(m))}>
                       {m}
                     </Button>
                   ))}
                 </div>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  aria-expanded={showMore}
-                  aria-controls="mais-produtos-orcamento"
-                  onClick={() => setShowMore(!showMore)}
-                  className="mt-3 text-accent hover:bg-accent/10 hover:text-accent"
-                >
-                  Ver mais produtos
-                  <ChevronDown className={`h-4 w-4 transition-transform ${showMore ? "rotate-180" : ""}`} />
-                </Button>
-                {showMore && (
-                  <div id="mais-produtos-orcamento" className="mt-3 grid sm:grid-cols-2 gap-3">
-                    {EXTRA_PRODUCTS.map((m) => (
-                      <Button variant="outline" type="button" key={m} onClick={() => toggle(m)}
-                        aria-pressed={isSelected(m)} className={productButton(isSelected(m))}>
-                        {m}
-                      </Button>
-                    ))}
-                  </div>
-                )}
                 {errors.items && <p className="text-destructive text-sm mt-2">{errors.items}</p>}
               </div>
 
