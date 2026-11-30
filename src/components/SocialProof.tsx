@@ -106,7 +106,7 @@ const SocialProof = () => {
           transition={{ duration: 0.8, type: "spring" }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
+          <h2 className="font-carnival leading-tight tracking-normal text-5xl md:text-6xl lg:text-7xl font-normal mb-6">
             O que nossos{" "}
             <span className="text-gradient">clientes dizem</span>
           </h2>

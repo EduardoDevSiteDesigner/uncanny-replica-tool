@@ -32,7 +32,7 @@ const WhatsAppCTA = () => {
             transition={{ duration: 0.6 }}
             className="space-y-6"
           >
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground">
+            <h2 className="font-carnival leading-tight tracking-normal text-3xl md:text-4xl lg:text-5xl font-normal text-primary-foreground">
               Fale direto com a gente pelo{" "}
               <span className="text-carnival-yellow">WhatsApp</span>
             </h2>

@@ -62,7 +62,7 @@ const ExtraProducts = () => {
 
   return (
     <div className="mb-12 mt-16">
-      <h2 className="mb-8 text-center text-3xl font-bold text-primary-foreground md:text-4xl">
+      <h2 className="font-carnival leading-tight tracking-normal mb-8 text-center text-3xl font-normal text-primary-foreground md:text-4xl">
         Mais produtos para seu Carnaval
       </h2>
       <div className="space-y-6">

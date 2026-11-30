@@ -82,7 +82,7 @@ const Products = () => {
           transition={{ duration: 0.8, type: "spring" }}
           className="text-center mb-20"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground mb-6">
+          <h2 className="font-carnival leading-tight tracking-normal text-4xl md:text-5xl lg:text-6xl font-normal text-primary-foreground mb-6">
             Nossos Abadás
           </h2>
           <p className="text-primary-foreground/80 text-xl max-w-3xl mx-auto">

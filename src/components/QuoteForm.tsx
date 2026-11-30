@@ -54,7 +54,7 @@ const QuoteForm = () => {
   };
 
   return (
-    <section id="orcamento" className="py-20 bg-background">
+    <section id="orcamento" className="py-20 bg-background scroll-mt-24">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -63,7 +63,7 @@ const QuoteForm = () => {
           transition={{ duration: 0.6 }}
           className="max-w-2xl mx-auto rounded-3xl border-2 border-primary/20 bg-card shadow-2xl p-6 md:p-10"
         >
-          <h2 className="text-3xl md:text-5xl font-black text-center text-foreground mb-3">
+          <h2 className="font-carnival leading-tight tracking-normal text-3xl md:text-5xl font-normal text-center text-foreground mb-3">
             Peça seu orçamento
           </h2>
           <p className="text-center text-muted-foreground text-lg mb-8">

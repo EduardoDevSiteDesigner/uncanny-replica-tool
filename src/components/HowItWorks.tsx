@@ -49,7 +49,7 @@ const HowItWorks = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+          <h2 className="font-carnival leading-tight tracking-normal text-3xl md:text-4xl lg:text-5xl font-normal mb-4">
             Como <span className="text-gradient">funciona?</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">

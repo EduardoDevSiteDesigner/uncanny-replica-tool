@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone, Instagram, MessageCircle } from "lucide-react";
+import { Menu, X, Phone, Instagram, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logoArteArena from "@/assets/logo-arte-arena-branco.png";
 
@@ -78,9 +78,9 @@ const Header = () => {
                 className="font-bold"
                 asChild
               >
-                <a href="https://wa.me/5511958339942" target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="w-4 h-4 mr-2" />
-                  Fale Conosco
+                <a href="#promocoes" onClick={() => setIsMenuOpen(false)}>
+                  <Sparkles className="w-4 h-4 mr-2" />
+                  Conferir Ofertas
                 </a>
               </Button>
             </motion.div>
@@ -107,7 +107,7 @@ const Header = () => {
           {/* Mobile Quote Button */}
           <div className="lg:hidden flex items-center gap-1">
             <Button variant="cta" size="sm" className="font-bold" asChild>
-              <a href="#orcamento" onClick={() => setIsMenuOpen(false)}>Pedir Orçamento</a>
+              <a href="#promocoes" onClick={() => setIsMenuOpen(false)}>Conferir Ofertas</a>
             </Button>
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -140,9 +140,9 @@ const Header = () => {
                 ))}
                 <div className="px-4 pt-4 border-t border-primary-foreground/20 mt-2">
                   <Button variant="cta" className="w-full" asChild>
-                    <a href="https://wa.me/5511958339942" target="_blank" rel="noopener noreferrer">
-                      <MessageCircle className="w-4 h-4 mr-2" />
-                      Fale Conosco
+                    <a href="#promocoes" onClick={() => setIsMenuOpen(false)}>
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      Conferir Ofertas
                     </a>
                   </Button>
                 </div>

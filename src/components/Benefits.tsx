@@ -50,7 +50,7 @@ const Benefits = () => {
           transition={{ duration: 0.8, type: "spring" }}
           className="text-center mb-20"
         >
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
+          <h2 className="font-carnival leading-tight tracking-normal text-5xl md:text-6xl lg:text-7xl font-normal mb-6">
             Por que escolher a{" "}
             <span className="text-gradient">Arte Arena?</span>
           </h2>

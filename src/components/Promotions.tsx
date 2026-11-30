@@ -3,8 +3,6 @@ import { ArrowDown, ArrowUpRight, CalendarDays, Check, Gift, Sparkles } from "lu
 import { Button } from "@/components/ui/button";
 import { DECEMBER_OFFERS } from "@/lib/promotion-rules";
 
-const whatsapp = (message: string) => `https://wa.me/5511958339942?text=${encodeURIComponent(message)}`;
-
 const Promotions = () => {
   const reducedMotion = useReducedMotion();
   const entrance = {
@@ -46,7 +44,7 @@ const Promotions = () => {
             </div>
             <div className="promo-ticket-divider my-6" />
             <Button asChild variant="cta" className="h-auto min-h-12 w-full whitespace-normal py-3 text-base shadow-none hover:shadow-none">
-              <a href={whatsapp("Olá! Quero antecipar meu pedido em dezembro para o Carnaval 2027 e aproveitar os 10 abadás grátis na compra de mais de 70 abadás.")} target="_blank" rel="noopener noreferrer">Quero meus abadás grátis <ArrowUpRight /></a>
+              <a href="#orcamento">Quero meus abadás grátis <ArrowUpRight /></a>
             </Button>
           </motion.article>
 
@@ -61,7 +59,7 @@ const Promotions = () => {
             </div>
             <div className="promo-ticket-divider my-6" />
             <Button asChild variant="cta" className="h-auto min-h-12 w-full whitespace-normal py-3 text-base shadow-none hover:shadow-none">
-              <a href={whatsapp("Olá! Quero antecipar meu pedido em dezembro e aproveitar as faixas de cabeça a R$5,00 por unidade, a partir de 10 unidades, para o Carnaval 2027.")} target="_blank" rel="noopener noreferrer">Quero faixas por R$5,00 <ArrowUpRight /></a>
+              <a href="#orcamento">Quero faixas por R$5,00 <ArrowUpRight /></a>
             </Button>
           </motion.article>
         </div>
@@ -88,7 +86,7 @@ const Promotions = () => {
                 <p className="my-5 flex items-center gap-2 text-sm text-secondary"><Check className="h-4 w-4 shrink-0" />{offer.percent === DECEMBER_OFFERS.maximumDiscount ? "O maior desconto da campanha" : "Seu pedido rende mais"}</p>
               )}
               <Button asChild variant="cta" className="mt-auto h-auto min-h-11 w-full whitespace-normal px-3 py-3 shadow-none hover:shadow-none">
-                <a href={whatsapp(`Olá! Quero antecipar meu pedido em dezembro para o Carnaval 2027. Tenho interesse na oferta de mais de ${offer.minimumAbadas - 1} abadás com ${offer.percent}% de desconto em qualquer outro produto da Arte Arena${offer.freeEstandarte ? " e um estandarte personalizado de brinde" : ""}.`)} target="_blank" rel="noopener noreferrer">
+                <a href="#orcamento">
                   {offer.freeEstandarte ? "Garantir desconto e brinde" : `Quero ${offer.percent}% de desconto`}<ArrowUpRight />
                 </a>
               </Button>

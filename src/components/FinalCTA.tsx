@@ -33,7 +33,7 @@ const FinalCTA = () => {
               </span>
             </div>
 
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground mb-6">
+            <h2 className="font-carnival leading-tight tracking-normal text-3xl md:text-4xl lg:text-5xl font-normal text-primary-foreground mb-6">
               Pronto para fazer seu bloco{" "}
               <span className="text-carnival-yellow">brilhar</span>?
             </h2>
