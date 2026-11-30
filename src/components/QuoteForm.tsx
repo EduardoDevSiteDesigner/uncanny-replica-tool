@@ -1,30 +1,22 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
-import { CheckCircle2, Send } from "lucide-react";
-
-const MODELS = ["Abadá Regata com Viés", "Abadá Regata sem Viés", "Abadá com Manga"] as const;
-
-const schema = z.object({
-  name: z.string().trim().min(1, "Informe seu nome").max(100),
-  phone: z.string().trim().regex(/^[\d\s()+-]{8,20}$/, "Informe um WhatsApp válido"),
-  model: z.enum(MODELS, { errorMap: () => ({ message: "Escolha um modelo" }) }),
-  quantity: z.coerce.number().int("Use um número inteiro").min(1, "Mínimo 1 unidade").max(100000),
-});
+import { CheckCircle2, ChevronDown, Send } from "lucide-react";
+import { EXTRA_PRODUCTS, MODELS, quoteSchema } from "@/lib/quote-schema";
 
 const QuoteForm = () => {
   const [form, setForm] = useState({ name: "", phone: "", model: "", quantity: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+  const [showMore, setShowMore] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = schema.safeParse(form);
+    const parsed = quoteSchema.safeParse(form);
     if (!parsed.success) {
       const errs: Record<string, string> = {};
       parsed.error.issues.forEach((i) => (errs[i.path[0] as string] = i.message));
@@ -76,21 +68,55 @@ const QuoteForm = () => {
                 <Label className="text-base font-semibold mb-3 block">Qual modelo você precisa?</Label>
                 <div className="grid sm:grid-cols-3 gap-3">
                   {MODELS.map((m) => (
-                    <button
+                    <Button
+                      variant="outline"
                       type="button"
                       key={m}
                       onClick={() => setForm({ ...form, model: m })}
                       aria-pressed={form.model === m}
-                      className={`rounded-2xl border-2 px-4 py-4 font-semibold transition-all ${
+                      className={`h-auto whitespace-normal rounded-2xl border-2 px-4 py-4 font-semibold transition-all hover:bg-accent/10 hover:text-foreground ${
                         form.model === m
                           ? "border-accent bg-accent/10 text-foreground"
                           : "border-border text-muted-foreground hover:border-accent/50"
                       }`}
                     >
                       {m}
-                    </button>
+                    </Button>
                   ))}
                 </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  aria-expanded={showMore}
+                  aria-controls="mais-produtos-orcamento"
+                  onClick={() => setShowMore(!showMore)}
+                  className="mt-3 text-accent hover:bg-accent/10 hover:text-accent"
+                >
+                  Ver mais produtos
+                  <ChevronDown className={`h-4 w-4 transition-transform ${showMore ? "rotate-180" : ""}`} />
+                </Button>
+                {showMore && (
+                  <fieldset id="mais-produtos-orcamento" className="mt-3 space-y-1 border-t border-border pt-3">
+                    <legend className="sr-only">Mais produtos</legend>
+                    {EXTRA_PRODUCTS.map((product) => (
+                      <label key={product} className="flex cursor-pointer items-center gap-3 py-3 text-sm font-medium text-foreground">
+                        <input
+                          type="radio"
+                          name="extra-product"
+                          value={product}
+                          checked={form.model === product}
+                          onChange={() => setForm({ ...form, model: product })}
+                          className="h-4 w-4 shrink-0 accent-accent"
+                        />
+                        {product}
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
+                {!showMore && EXTRA_PRODUCTS.some((product) => product === form.model) && (
+                  <p className="mt-2 text-sm font-medium text-foreground">Selecionado: {form.model}</p>
+                )}
                 {errors.model && <p className="text-destructive text-sm mt-2">{errors.model}</p>}
               </div>
 
