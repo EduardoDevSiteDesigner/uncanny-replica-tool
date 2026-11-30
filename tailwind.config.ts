@@ -14,6 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
+        carnival: ["Lilita One", "Outfit", "sans-serif"],
         inter: ["Inter", "sans-serif"],
         outfit: ["Outfit", "sans-serif"],
       },

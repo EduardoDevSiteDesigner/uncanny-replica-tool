@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
 import heroImage from "@/assets/hero-carnival.jpg";
 import carnivalBadge from "@/assets/carnaval-ofertas.png.asset.json";
+import "@fontsource/lilita-one/latin-400.css";
 
 const Hero = () => {
   return (
@@ -46,7 +47,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 50, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ delay: 0.3, duration: 1, type: "spring" }}
-              className="text-[clamp(2.25rem,9vw,3.75rem)] lg:text-6xl xl:text-7xl font-black text-primary-foreground mb-8 leading-tight"
+              className="font-carnival text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-normal tracking-normal text-primary-foreground mb-8 leading-[1.05]"
             >
               <span className="block whitespace-nowrap">PERSONALIZE</span>
               <span className="block whitespace-nowrap">SEU <span className="text-accent text-shadow-glow">CARNAVAL</span></span>
