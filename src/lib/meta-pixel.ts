@@ -63,3 +63,10 @@ export function initMetaPixel() {
 export async function trackLead(eventId: string) {
   if (await sync()) window.fbq?.("track", "Lead", {}, { eventID: eventId });
 }
+
+/** Both requested counters describe the same saved quote, not separate customers. */
+export async function trackQuoteCompletion(eventId: string) {
+  if (!(await sync())) return;
+  window.fbq?.("track", "Lead", {}, { eventID: eventId });
+  window.fbq?.("track", "CompleteRegistration", {}, { eventID: eventId });
+}

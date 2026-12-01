@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { Send, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { trackLead } from "@/lib/meta-pixel";
+import { trackQuoteCompletion } from "@/lib/meta-pixel";
 import { EXTRA_PRODUCTS, MODELS, quoteMessage, quoteSchema } from "@/lib/quote-schema";
 
 const productButton = (selected: boolean) =>
@@ -52,7 +52,7 @@ const QuoteForm = () => {
       return;
     }
     const message = quoteMessage(d.name, d.items);
-    void trackLead(crypto.randomUUID());
+    void trackQuoteCompletion(crypto.randomUUID());
     window.open(`https://wa.me/5511958339942?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     navigate("/obrigado", { state: { message } });
   };
