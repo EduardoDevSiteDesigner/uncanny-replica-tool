@@ -4,7 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
-import { CheckCircle2, Send, X } from "lucide-react";
+import { Send, X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { trackLead } from "@/lib/meta-pixel";
 import { EXTRA_PRODUCTS, MODELS, quoteMessage, quoteSchema } from "@/lib/quote-schema";
 
 const productButton = (selected: boolean) =>
@@ -18,7 +20,7 @@ const QuoteForm = () => {
   const [items, setItems] = useState<{ model: string; quantity: string }[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
+  const navigate = useNavigate();
 
   const isSelected = (model: string) => items.some((i) => i.model === model);
   const toggle = (model: string) =>
@@ -49,8 +51,10 @@ const QuoteForm = () => {
       setErrors({ form: "Não foi possível enviar. Tente novamente." });
       return;
     }
-    setDone(true);
-    window.open(`https://wa.me/5511958339942?text=${encodeURIComponent(quoteMessage(d.name, d.items))}`, "_blank", "noopener,noreferrer");
+    const message = quoteMessage(d.name, d.items);
+    void trackLead(crypto.randomUUID());
+    window.open(`https://wa.me/5511958339942?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    navigate("/obrigado", { state: { message } });
   };
 
   return (
@@ -70,14 +74,7 @@ const QuoteForm = () => {
             Escolha os produtos e a quantidade de cada um. Respondemos rapidinho!
           </p>
 
-          {done ? (
-            <div className="text-center py-8">
-              <CheckCircle2 className="w-16 h-16 text-primary mx-auto mb-4" />
-              <p className="text-2xl font-bold text-foreground mb-2">Pedido recebido!</p>
-              <p className="text-muted-foreground">Em breve entraremos em contato pelo WhatsApp.</p>
-            </div>
-          ) : (
-            <form onSubmit={submit} className="space-y-6" noValidate>
+          <form onSubmit={submit} className="space-y-6" noValidate>
               <div>
                 <Label className="text-base font-semibold mb-1 block">Quais produtos você precisa?</Label>
                 <p className="text-sm text-muted-foreground mb-3">Você pode escolher mais de um.</p>
@@ -142,7 +139,6 @@ const QuoteForm = () => {
                 <Send className="w-5 h-5 ml-2" />
               </Button>
             </form>
-          )}
         </motion.div>
       </div>
     </section>

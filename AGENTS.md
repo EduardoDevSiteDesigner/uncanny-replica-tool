@@ -5,3 +5,5 @@
 - A quote with several products is saved as one `quote_requests` row per product in a single insert (same name, phone and created_at) — keeps the table unchanged and each row within the model constraint.
 - Load the carnival display font from a bundled Fontsource package and apply it to the hero title, main section headings and promotion headings/offer figures so the display typography stays consistent without external font requests.
 - Keep campaign offer thresholds and prices in a frontend-only promotion rules module with boundary tests so promotion displays share a single source without changing quote storage or pricing.
+- Load the Meta Pixel only through `src/lib/meta-pixel.ts`, gated by `canTrack("advertising")` from `src/lib/consent.ts`, never as a raw snippet in `index.html` — keeps it off where consent is required and unanswered.
+- A saved quote fires the Meta `Lead` event once in the form's success path and then navigates to `/obrigado` with the WhatsApp message in router state — reloads of the thank-you page never recount a lead and no customer data enters the URL.
