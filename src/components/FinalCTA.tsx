@@ -50,7 +50,7 @@ const FinalCTA = () => {
                 className="text-lg font-bold px-8 py-6 animate-pulse-glow group"
                 asChild
               >
-                <a href="https://wa.me/5511958339942?text=Olá!%20Quero%20fazer%20um%20orçamento%20grátis%20para%20meu%20bloco%20de%20Carnaval." target="_blank" rel="noopener noreferrer">
+                <a href="https://wa.me/5511958339942?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20or%C3%A7amento%20para%20o%20carnaval%202027." target="_blank" rel="noopener noreferrer">
                   Fazer Orçamento Grátis
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </a>
